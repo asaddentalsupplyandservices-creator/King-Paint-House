@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Paint House — Paint Store in Township, Lahore</title>
+<meta name="description" content="King Paint House is a neighbourhood paint store in Township, Sector B-2, Lahore. Emulsions, distempers, enamels, weatherproof paints, putty, primers, brushes & tools — with colour matching done while you wait.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E6;
+    --cream-deep:#EFE5D2;
+    --ink:#211C16;
+    --ink-soft:#5A5247;
+    --cobalt:#28508A;
+    --terracotta:#C1572E;
+    --mustard:#D9A441;
+    --sage:#5C7A52;
+    --line:#DCD0B6;
+    --paper:#FFFCF6;
+
+    --display: "Big Shoulders Display", sans-serif;
+    --body: "Inter", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+
+    --max: 1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    font-weight:600;
+  }
+  h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;line-height:.96;letter-spacing:.005em;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--body);font-weight:700;font-size:15px;
+    padding:14px 24px;border-radius:3px;border:2px solid var(--ink);
+    cursor:pointer;transition:transform .15s ease, background .2s ease, color .2s ease;
+    white-space:nowrap;
+  }
+  .btn-solid{background:var(--ink);color:var(--cream);}
+  .btn-solid:hover{background:var(--terracotta);border-color:var(--terracotta);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px);}
+
+  /* ---------- utility bar ---------- */
+  .utility{
+    background:var(--ink); color:var(--cream-deep);
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.03em;
+  }
+  .utility .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:9px 28px; gap:16px; flex-wrap:wrap;
+  }
+  .utility a{display:flex;align-items:center;gap:6px;}
+  .utility a:hover{color:var(--mustard);}
+  .utility .dot{width:6px;height:6px;border-radius:50%;background:var(--sage);display:inline-block;flex:none;}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,241,230,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid var(--ink);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:24px;letter-spacing:.01em;}
+  .logo .can{width:30px;height:30px;flex:none;}
+  .navlinks{display:flex;align-items:center;gap:30px;}
+  .navlinks a{font-weight:600;font-size:14.5px;position:relative;padding:4px 0;}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--terracotta);transition:width .2s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .navcta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;background:none;border:2px solid var(--ink);border-radius:3px;padding:8px 10px;cursor:pointer;}
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:84px 0 60px;overflow:hidden;}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;}
+  .hero h1{font-size:clamp(48px,7vw,92px);}
+  .hero h1 .line2{display:block;color:var(--cobalt);}
+  .hero .stroke{display:block;width:min(420px,80%);margin:10px 0 22px;}
+  .hero .stroke path{
+    stroke:var(--terracotta); stroke-width:14; fill:none; stroke-linecap:round;
+    stroke-dasharray:600; stroke-dashoffset:600;
+    animation:draw 1.3s .35s ease forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .hero p.lead{font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:46ch;margin-bottom:30px;}
+  .hero .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .rating-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--paper); border:2px solid var(--ink); border-radius:40px;
+    padding:9px 18px; margin-top:26px; font-size:14px; font-weight:600;
+  }
+  .rating-pill .stars{color:var(--mustard);font-size:16px;letter-spacing:1px;}
+  .rating-pill b{font-family:var(--display);font-size:20px;font-weight:800;}
+
+  .hero-art{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;}
+  .hero-art .blob{position:absolute;inset:6%;border-radius:42% 58% 63% 37% / 41% 39% 61% 59%;background:var(--cobalt);opacity:.12;animation:morph 9s ease-in-out infinite;}
+  @keyframes morph{
+    0%,100%{border-radius:42% 58% 63% 37% / 41% 39% 61% 59%;}
+    50%{border-radius:58% 42% 37% 63% / 53% 60% 40% 47%;}
+  }
+  .stack{position:relative;width:78%;}
+  .chip-card{
+    background:var(--paper); border:2px solid var(--ink); border-radius:6px;
+    padding:16px 18px; position:absolute; width:200px; box-shadow:8px 8px 0 var(--ink);
+  }
+  .chip-card .swatch{width:100%;height:54px;border-radius:3px;margin-bottom:10px;border:1px solid rgba(0,0,0,.08);}
+  .chip-card .name{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.03em;}
+  .chip-card .code{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);}
+  .c1{top:2%; left:0; transform:rotate(-7deg);}
+  .c2{top:30%; right:0; transform:rotate(6deg); z-index:2;}
+  .c3{bottom:0; left:10%; transform:rotate(-3deg); z-index:1;}
+
+  /* ---------- chip ticker ---------- */
+  .ticker{
+    background:var(--ink); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);
+    overflow:hidden; padding:16px 0;
+  }
+  .ticker-track{display:flex;width:max-content;animation:scroll 32s linear infinite;}
+  .ticker:hover .ticker-track{animation-play-state:paused;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .ticker-item{display:flex;align-items:center;gap:10px;padding:0 28px;border-right:1px solid rgba(255,255,255,.15);}
+  .ticker-item .sw{width:18px;height:18px;border-radius:50%;flex:none;}
+  .ticker-item span{font-family:var(--mono);font-size:13px;color:var(--cream-deep);letter-spacing:.05em;white-space:nowrap;}
+
+  /* ---------- section shells ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(32px,4.4vw,48px);margin-top:8px;}
+  .section-head p{font-size:16.5px;color:var(--ink-soft);margin-top:14px;line-height:1.6;}
+
+  /* ---------- about ---------- */
+  .about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center;}
+  .about-rail{display:flex;flex-direction:column;gap:14px;}
+  .about-rail .bar{height:46px;border-radius:4px;display:flex;align-items:center;padding:0 16px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--paper);letter-spacing:.04em;}
+  .about p{font-size:16.5px;line-height:1.75;color:var(--ink-soft);margin:0 0 18px;}
+  .about p:first-of-type{font-size:19px;color:var(--ink);font-weight:500;}
+
+  /* ---------- products ---------- */
+  .products{background:var(--cream-deep);}
+  .grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .pcard{
+    background:var(--paper); border:2px solid var(--ink); border-radius:6px; overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .pcard:hover{transform:translateY(-6px);box-shadow:10px 10px 0 var(--ink);}
+  .pcard .swatch{height:96px;}
+  .pcard .body{padding:18px 18px 20px;}
+  .pcard .eyebrow{font-size:11px;}
+  .pcard h3{font-size:22px;margin:6px 0 8px;}
+  .pcard p{font-size:13.8px;color:var(--ink-soft);line-height:1.55;margin:0;}
+
+  /* ---------- why us ---------- */
+  .why .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .why-card{padding:0;}
+  .why-num{font-family:var(--mono);font-size:12px;color:var(--terracotta);font-weight:600;letter-spacing:.06em;margin-bottom:14px;display:block;}
+  .why-card h3{font-size:23px;margin-bottom:10px;}
+  .why-card p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0;}
+  .why-icon{width:42px;height:42px;margin-bottom:18px;}
+
+  /* ---------- visit ---------- */
+  .visit{background:var(--ink);color:var(--cream);}
+  .visit .eyebrow{color:var(--mustard);}
+  .visit .section-head p{color:rgba(247,241,230,.72);}
+  .visit .wrap{padding:0 28px;}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:stretch;}
+  .info-card{
+    background:rgba(247,241,230,.06); border:1px solid rgba(247,241,230,.2); border-radius:8px;
+    padding:34px; display:flex; flex-direction:column; gap:22px;
+  }
+  .info-row{display:flex;gap:16px;align-items:flex-start;}
+  .info-row .ico{width:22px;height:22px;flex:none;margin-top:2px;color:var(--mustard);}
+  .info-row b{display:block;font-size:15px;margin-bottom:3px;}
+  .info-row span, .info-row a{font-size:14.5px;color:rgba(247,241,230,.78);line-height:1.55;}
+  .info-row a:hover{color:var(--mustard);}
+  .map-box{border-radius:8px;overflow:hidden;border:1px solid rgba(247,241,230,.2);min-height:340px;}
+  .map-box iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.2) contrast(1.05);}
+  .visit-ctas{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;}
+  .visit .btn-outline{border-color:var(--cream);color:var(--cream);}
+  .visit .btn-outline:hover{background:var(--cream);color:var(--ink);}
+  .visit .btn-solid{background:var(--mustard);border-color:var(--mustard);color:var(--ink);}
+  .visit .btn-solid:hover{background:var(--cream);border-color:var(--cream);}
+
+  /* ---------- reviews ---------- */
+  .reviews .wrap{display:grid;grid-template-columns:auto 1fr;gap:54px;align-items:center;}
+  .rate-block{text-align:center;}
+  .rate-block .big{font-family:var(--display);font-size:96px;font-weight:900;line-height:.85;}
+  .rate-block .stars{color:var(--mustard);font-size:24px;letter-spacing:3px;margin:10px 0 6px;}
+  .rate-block .count{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);}
+  .reviews h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px;}
+  .reviews p{font-size:16px;color:var(--ink-soft);line-height:1.7;max-width:56ch;margin-bottom:22px;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:var(--cream-deep);padding:64px 0 28px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(247,241,230,.15);}
+  .foot-logo{font-family:var(--display);font-weight:900;font-size:26px;color:var(--cream);margin-bottom:14px;}
+  .foot-grid p{font-size:14px;line-height:1.7;color:rgba(247,241,230,.65);max-width:34ch;}
+  .foot-grid h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard);margin-bottom:16px;}
+  .foot-grid ul li{margin-bottom:10px;font-size:14.5px;}
+  .foot-grid ul li a:hover{color:var(--mustard);}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:22px;font-size:12.5px;color:rgba(247,241,230,.5);font-family:var(--mono);flex-wrap:wrap;gap:10px;}
+
+  /* ---------- floating call button ---------- */
+  .float-call{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    background:var(--terracotta); color:var(--cream); border:2px solid var(--ink);
+    width:56px;height:56px;border-radius:50%; display:none; align-items:center; justify-content:center;
+    box-shadow:4px 4px 0 var(--ink); transition:transform .15s ease;
+  }
+  .float-call:hover{transform:scale(1.06);}
+  .float-call svg{width:24px;height:24px;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .navlinks{display:none;}
+    .burger{display:inline-flex;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-art{margin-top:30px;max-width:420px;}
+    .about .wrap{grid-template-columns:1fr;}
+    .grid-products{grid-template-columns:repeat(2,1fr);}
+    .why .wrap{grid-template-columns:repeat(2,1fr);}
+    .visit-grid{grid-template-columns:1fr;}
+    .reviews .wrap{grid-template-columns:1fr;text-align:center;}
+    .foot-grid{grid-template-columns:1fr;gap:30px;}
+    .float-call{display:flex;}
+  }
+  @media (max-width:560px){
+    .grid-products{grid-template-columns:1fr;}
+    .why .wrap{grid-template-columns:1fr;}
+    .utility .wrap{font-size:11.5px;}
+    .rate-block .big{font-size:72px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{animation:none;}
+    .hero-art .blob{animation:none;}
+    .hero .stroke path{animation:none;stroke-dashoffset:0;}
+  }
+
+  /* mobile nav drawer */
+  .mobile-drawer{
+    display:none; position:fixed; inset:0; z-index:70; background:var(--cream);
+    flex-direction:column; padding:28px;
+  }
+  .mobile-drawer.open{display:flex;}
+  .mobile-drawer .close-row{display:flex;justify-content:flex-end;}
+  .mobile-drawer a{font-family:var(--display);font-size:34px;font-weight:800;padding:14px 0;border-bottom:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<!-- utility bar -->
+<div class="utility">
+  <div class="wrap">
+    <a href="tel:+923234523314"><span class="dot"></span>0323 4523314</a>
+    <span>Open daily from 11:00 AM</span>
+    <span>Township, Sector B‑2, Lahore</span>
+  </div>
+</div>
+
+<!-- header -->
+<header class="site">
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <svg class="can" viewBox="0 0 24 24" fill="none"><path d="M4 8h16l-1.2 11.2A2 2 0 0 1 16.8 21H7.2a2 2 0 0 1-2-1.8L4 8Z" stroke="#211C16" stroke-width="1.6"/><path d="M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="#211C16" stroke-width="1.6"/><path d="M9 4V3M15 4V3" stroke="#211C16" stroke-width="1.6" stroke-linecap="round"/><path d="M8 12c1.2 1.4 2.4-1.4 3.6 0s2.4 1.4 3.6 0 2.4-1.4 3.6 0" stroke="#C1572E" stroke-width="1.4" stroke-linecap="round"/></svg>
+      King Paint House
+    </a>
+    <div class="navlinks">
+      <a href="#products">Products</a>
+      <a href="#why">Why Us</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <div class="navcta">
+      <a class="btn btn-solid" href="tel:+923234523314">Call Now</a>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-drawer" id="drawer">
+  <div class="close-row"><button class="burger" id="closeBtn" aria-label="Close menu"><span></span><span></span><span></span></button></div>
+  <a href="#products">Products</a>
+  <a href="#why">Why Us</a>
+  <a href="#visit">Visit Us</a>
+  <a href="#reviews">Reviews</a>
+  <a href="tel:+923234523314">Call Now</a>
+</div>
+
+<!-- hero -->
+<div id="top"></div>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Paint Store · Township, Lahore</span>
+      <h1>EVERY SHADE,<span class="line2">MIXED RIGHT.</span></h1>
+      <svg class="stroke" viewBox="0 0 420 30"><path d="M6 20 C 100 4, 220 30, 414 12"/></svg>
+      <p class="lead">King Paint House is the neighbourhood paint shop in Sector B‑2 — walk in with a colour in mind, a sample swatch, or just a vibe, and we'll mix it while you wait.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="tel:+923234523314">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" stroke="#F7F1E6" stroke-width="1.6"/></svg>
+          Call Now
+        </a>
+        <a class="btn btn-outline" href="https://maps.google.com/maps?vet=10CAAQoqAOahcKEwioou-U8a-VAxUAAAAAHQAAAAAQBg..i&pvq=Cg0vZy8xMWYzem1zMXRzIhYKEGtpbmcgcGFpbnQgaG91c2UQAhgD&lqi=ChBraW5nIHBhaW50IGhvdXNlkgELcGFpbnRfc3RvcmU&fvr=1&cs=0&um=1&ie=UTF-8&fb=1&gl=pk&sa=X&ftid=0x39190151db1a216b:0x18dd385de5128fa0" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <div class="rating-pill">
+        <span class="stars">★★★★☆</span>
+        <span><b>3.7</b> on Google · 3 reviews</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="blob"></div>
+      <div class="stack">
+        <div class="chip-card c1">
+          <div class="swatch" style="background:#6FA8C9"></div>
+          <div class="name">AASMANI</div>
+          <div class="code">SKY BLUE · EMULSION</div>
+        </div>
+        <div class="chip-card c2">
+          <div class="swatch" style="background:#C99A5B"></div>
+          <div class="name">SANDALI</div>
+          <div class="code">SANDALWOOD · OIL</div>
+        </div>
+        <div class="chip-card c3">
+          <div class="swatch" style="background:#5C7A52"></div>
+          <div class="name">MEHENDI</div>
+          <div class="code">HENNA GREEN · MATT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ticker -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- about -->
+<section class="about">
+  <div class="wrap">
+    <div class="about-rail">
+      <div class="bar" style="background:#28508A">SADAF WHITE — 01</div>
+      <div class="bar" style="background:#6B3FA0">FALSA — 02</div>
+      <div class="bar" style="background:#6B7A3A">ZAITOONI — 03</div>
+      <div class="bar" style="background:#8A7B4E">KHAKI — 04</div>
+      <div class="bar" style="background:#D88AA0">GULABI — 05</div>
+      <div class="bar" style="background:#C1572E">TERRACOTTA — 06</div>
+    </div>
+    <div>
+      <span class="eyebrow">About The Shop</span>
+      <h2 style="font-size:38px;margin:10px 0 22px;">A proper neighbourhood paint store, not a warehouse.</h2>
+      <p>King Paint House sits right in Sector B‑2, Township — the kind of shop where the person mixing your paint is the same person who'll tell you straight whether you need a primer coat first.</p>
+      <p>We stock emulsions, distempers, enamels and weatherproof exteriors, along with the putty, primers, brushes and tools to actually get the job done — not just the tins. Bring a sample, a photo, or a wall you've already started, and we'll match it on the spot.</p>
+      <p>One room or the whole house, retail tin or a trade-size drum — tell us the job and we'll tell you what to buy, and just as importantly, what not to.</p>
+      <a class="btn btn-outline" href="#products">See What We Stock</a>
+    </div>
+  </div>
+</section>
+
+<!-- products -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What We Stock</span>
+      <h2>Eight aisles of colour, finish and the tools to use them.</h2>
+      <p>Every category below comes in retail quarters through to trade drums. Ask in-store for current shade cards and pricing.</p>
+    </div>
+    <div class="grid-products">
+
+      <div class="pcard">
+        <div class="swatch" style="background:#28508A"></div>
+        <div class="body"><span class="eyebrow">Interior</span><h3>Emulsion Paints</h3><p>Smooth, washable matt and silk finishes for living rooms, bedrooms and ceilings.</p></div>
+      </div>
+
+      <div class="pcard">
+        <div class="swatch" style="background:#C99A5B"></div>
+        <div class="body"><span class="eyebrow">Interior</span><h3>Distemper</h3><p>Budget-friendly wall colour for rentals, store rooms and quick refreshes.</p></div>
+      </div>
+
+      <div class="pcard">
+        <div class="swatch" style="background:#C1572E"></div>
+        <div class="body"><span class="eyebrow">Interior &amp; Trim</span><h3>Enamel &amp; Oil Paints</h3><p>High-gloss finish for doors, grilles, railings and woodwork that takes a beating.</p></div>
+      </div>
+
+      <div class="pcard">
+        <div class="swatch" style="background:#6FA8C9"></div>
+        <div class="body"><span class="eyebrow">Exterior</span><h3>Weatherproof Exterior</h3><p>Sun, rain and heat resistant coatings built for Lahore's outdoor walls.</p></div>
+      </div>
+
+      <div class="pcard">
+        <div class="swatch" style="background:#EFE5D2;border-bottom:1px solid var(--line)"></div>
+        <div class="body"><span class="eyebrow">Prep</span><h3>Wall Putty</h3><p>Levels cracks and rough plaster so your top coat goes on smooth, not patchy.</p></div>
+      </div>
+
+      <div class="pcard">
+        <div class="swatch" style="background:#D9A441"></div>
+        <div class="body"><span class="eyebrow">Prep</span><h3>Primers &amp; Sealers</h3><p>Water and oil based options that stop new paint soaking unevenly into the wall.</p></div>
+      </div>
+
+      <div class="pcard">
+        <div class="swatch" style="background:#6B3FA0"></div>
+        <div class="body"><span class="eyebrow">Specialist</span><h3>Wood &amp; Metal Finishes</h3><p>Polish, melamine, anti-rust coats and varnish for furniture, gates and grills.</p></div>
+      </div>
+
+      <div class="pcard">
+        <div class="swatch" style="background:#5C7A52"></div>
+        <div class="body"><span class="eyebrow">Tools</span><h3>Brushes &amp; Tools</h3><p>Rollers, brushes, trays, masking tape and sandpaper — everything but the ladder.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- why us -->
+<section class="why" id="why">
+  <div class="wrap" style="display:block;">
+    <div class="section-head">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Four reasons regulars keep coming back.</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="why-card">
+      <span class="why-num">01</span>
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C1572E" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="#C1572E" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <h3>Colour matched while you wait</h3>
+      <p>Bring a sample, a photo, or just describe it — we'll mix the right shade on the spot, not next week.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">02</span>
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none"><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 8Z" stroke="#28508A" stroke-width="1.6"/><path d="M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2" stroke="#28508A" stroke-width="1.6"/></svg>
+      <h3>Stock for every size job</h3>
+      <p>From a single quarter tin for touch-ups to trade drums for a full house repaint, inside and out.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">03</span>
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="#5C7A52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Straight advice, no upsell</h3>
+      <p>We'll tell you what finish actually suits your wall and surface — not just what costs more.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-num">04</span>
+      <svg class="why-icon" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z" stroke="#D9A441" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="#D9A441" stroke-width="1.6"/></svg>
+      <h3>Right in Township</h3>
+      <p>Sector B‑2 location, easy to park outside — pop in, pick up, get back to painting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- visit -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Come see the shades in person.</h2>
+      <p>Paint colour looks different on every screen — the only way to be sure is to see the chip in daylight. We're open seven days a week.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="info-card">
+        <div class="info-row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z" stroke="#D9A441" stroke-width="1.6"/><circle cx="12" cy="9" r="2.4" stroke="#D9A441" stroke-width="1.6"/></svg>
+          <div><b>Address</b><span>Township, Block 1, Sector B‑2, Lahore, 54770</span></div>
+        </div>
+        <div class="info-row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#D9A441" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="#D9A441" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div><b>Hours</b><span>Open daily from 11:00 AM. Mornings right at opening tend to be busiest — call ahead if you'd like to check we're free.</span></div>
+        </div>
+        <div class="info-row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" stroke="#D9A441" stroke-width="1.6"/></svg>
+          <div><b>Phone</b><a href="tel:+923234523314">0323 4523314</a></div>
+        </div>
+        <div class="info-row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M3 4h18l-1.2 13.2a2 2 0 0 1-2 1.8H6.2a2 2 0 0 1-2-1.8L3 4Z" stroke="#D9A441" stroke-width="1.6"/><path d="M3 4l9 7 9-7" stroke="#D9A441" stroke-width="1.6"/></svg>
+          <div><b>Plus Code</b><span>F853+9HH Lahore</span></div>
+        </div>
+        <div class="visit-ctas">
+          <a class="btn btn-solid" href="https://wa.me/923234523314" target="_blank" rel="noopener">WhatsApp Us</a>
+          <a class="btn btn-outline" href="https://maps.google.com/maps?vet=10CAAQoqAOahcKEwioou-U8a-VAxUAAAAAHQAAAAAQBg..i&pvq=Cg0vZy8xMWYzem1zMXRzIhYKEGtpbmcgcGFpbnQgaG91c2UQAhgD&lqi=ChBraW5nIHBhaW50IGhvdXNlkgELcGFpbnRfc3RvcmU&fvr=1&cs=0&um=1&ie=UTF-8&fb=1&gl=pk&sa=X&ftid=0x39190151db1a216b:0x18dd385de5128fa0" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps?q=Township+Block+1+Sector+B+2+Lahore+King+Paint+House&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- reviews -->
+<section id="reviews">
+  <div class="wrap reviews">
+    <div class="rate-block">
+      <span class="big">3.7</span>
+      <div class="stars">★★★★☆</div>
+      <div class="count">FROM 3 GOOGLE REVIEWS</div>
+    </div>
+    <div>
+      <span class="eyebrow">On Google</span>
+      <h2>Rated by the people who've stood at this counter.</h2>
+      <p>We're a small shop with a growing list of reviews on Google. If you've shopped with us, leaving a line about your experience helps the next person walking in for the first time.</p>
+      <a class="btn btn-solid" href="https://www.google.com/search?q=king+paint+house&oq=king+paint+&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIKCAEQRRgWGB4YOTINCAIQABiRAhiABBiKBTIHCAMQABiABDIHCAQQABiABDIHCAUQABiABDIHCAYQABiABDIGCAcQRRg80gEINjYwMWowajeoAgCwAgA&sourceid=chrome&ie=UTF-8" target="_blank" rel="noopener">Read &amp; Leave a Review</a>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">King Paint House</div>
+        <p>Your neighbourhood paint store in Township, Sector B‑2, Lahore. Walk in, get matched, walk out ready to paint.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+923234523314">0323 4523314</a></li>
+          <li><a href="https://wa.me/923234523314" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li>Township, Block 1, Sector B‑2, Lahore, 54770</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 King Paint House. All rights reserved.</span>
+      <span>Built for a neighbourhood paint store, not a chain.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- floating call button -->
+<a class="float-call" href="tel:+923234523314" aria-label="Call King Paint House">
+  <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" stroke="#F7F1E6" stroke-width="1.6"/></svg>
+</a>
+
+<script>
+  // build ticker content (duplicated for seamless loop)
+  const shades = [
+    ["Sadaf White", "#F2EFE6"], ["Falsa", "#6B3FA0"], ["Zaitooni", "#6B7A3A"], ["Khaki", "#8A7B4E"],
+    ["Gulabi", "#D88AA0"], ["Aasmani", "#6FA8C9"], ["Mehendi", "#5C7A52"], ["Sandali", "#C99A5B"]
+  ];
+  const track = document.getElementById('tickerTrack');
+  function buildTicker(){
+    let html = "";
+    for(let r=0;r<2;r++){
+      shades.forEach(([name,hex])=>{
+        html += `<div class="ticker-item"><span class="sw" style="background:${hex}"></span><span>${name.toUpperCase()}</span></div>`;
+      });
+    }
+    track.innerHTML = html;
+  }
+  buildTicker();
+
+  // mobile drawer
+  const burgerBtn = document.getElementById('burgerBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const drawer = document.getElementById('drawer');
+  burgerBtn.addEventListener('click', ()=> drawer.classList.add('open'));
+  closeBtn.addEventListener('click', ()=> drawer.classList.remove('open'));
+  drawer.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> drawer.classList.remove('open')));
+</script>
+
+</body>
+</html>
